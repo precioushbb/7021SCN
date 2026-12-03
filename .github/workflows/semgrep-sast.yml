@@ -22,5 +22,14 @@ jobs:
           semgrep scan \
           --config p/owasp-top-ten \
           --config p/python \
+           --config custom-rules.yaml \
+          --json-output=semgrep-report.json \
           --error \
           task-c/app
+
+      - name: Upload Semgrep JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-report
+          path: semgrep-report.json
