@@ -22,7 +22,7 @@ jobs:
           semgrep scan \
           --config p/owasp-top-ten \
           --config p/python \
-           --config task-c/custom-rules.yaml \
+           --config task-c/app/custom-rules.yaml \
           --json-output=semgrep-report.json \
           --error \
           task-c/app
