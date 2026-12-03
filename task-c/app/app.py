@@ -140,8 +140,8 @@ def login():
         username = request.form.get('username')
         query = f"SELECT * FROM users WHERE username = '{username}'"
         conn.execute(query)
-        # query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
-        # user = conn.execute(query).fetchone()
+        query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+        user = conn.execute(query).fetchone()
         conn.close()
 
         if user:

@@ -10,11 +10,17 @@ jobs:
   security-scan:
     name: Semgrep Scan
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Run Semgrep CI
-        uses: returntocorp/semgrep-action@v1
-        with:
-          config: "p/owasp-top-ten"
+      - name: Run Semgrep
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          semgrep scan \
+          --config p/owasp-top-ten \
+          --config p/python \
+          --error \
+          task-c/app
