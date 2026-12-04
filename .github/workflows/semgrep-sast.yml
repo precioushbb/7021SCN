@@ -26,7 +26,8 @@ jobs:
           --json-output=semgrep-report.json \
           --error \
           task-c/app/app.py
-      - name: Run Semgrep
+
+      - name: Run Semgrep Fixed
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           semgrep scan \
