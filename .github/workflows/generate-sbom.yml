@@ -2,12 +2,15 @@ name: Task E - Supply Chain Audit (SBOM)
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main", "master", "testing" ]
 
 jobs:
   generate-sbom:
-    name: Build and Scan Container
+    name: Build, Scan and Sign
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # needed for Cosign keyless signing (Challenge 3)
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,8 +25,47 @@ jobs:
           format: "cyclonedx-json"
           output-file: "sbom.json"
 
+      # Challenge 3: sign the SBOM before uploading
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign SBOM with Cosign
+        run: cosign sign-blob --yes sbom.json --bundle sbom.json.bundle
+
       - name: Save Artifact for Auditors
         uses: actions/upload-artifact@v4
         with:
           name: cyclonedx-sbom
-          path: sbom.json
+          path: |
+            sbom.json
+            sbom.json.bundle
+
+  # Challenges 1 and 2
+  vulnerability-scan:
+    name: Trivy Vulnerability Scan
+    runs-on: ubuntu-latest
+    needs: generate-sbom
+    steps:
+      - name: Download SBOM artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cyclonedx-sbom
+
+      # Challenge 1: show all known vulnerabilities as a table
+      - name: Trivy scan (report table)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "sbom"
+          scan-ref: "sbom.json"
+          format: "table"
+          exit-code: "0"
+
+      # Challenge 2: fail the build on CRITICAL findings
+      - name: Trivy scan (break build on CRITICAL)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "sbom"
+          scan-ref: "sbom.json"
+          format: "table"
+          severity: "CRITICAL"
+          exit-code: "1"
