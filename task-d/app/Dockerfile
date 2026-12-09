@@ -1,6 +1,9 @@
 # 1. Use an official, lightweight Python image
 FROM python:3.9-slim
 
+# Patch OS packages (fixes openssl CVE)
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 # 2. Create a non-root user for security (Avoid running as root!)
 RUN useradd -m secureuser
 
