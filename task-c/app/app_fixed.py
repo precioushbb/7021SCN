@@ -1,16 +1,3 @@
-# app_fixed.py
-# Hardened version of the Week 2 shop app.
-#
-# Fixes compared with app.py:
-#   - All SQL uses parameterised queries (no f-string SQL -> no SQL injection)
-#   - HTML is rendered with Jinja templates, which auto-escape user data (no XSS)
-#   - Login state is stored in a signed Flask session, not a plain "username" cookie
-#   - Passwords are hashed (werkzeug) instead of stored in plaintext
-#   - SECRET_KEY comes from the environment, not hardcoded in source
-#   - debug mode is off by default
-#   - Session cookie is HttpOnly + SameSite (+ Secure when SESSION_COOKIE_SECURE=1)
-#   - Edit/delete require the product's owner or an admin
-#   - Delete is POST-only (a GET link could be triggered by another site)
 
 import os
 import sqlite3
