@@ -25,7 +25,7 @@ jobs:
             --json-output=semgrep-vulnerable.json \
             task-c/app/app.py || true
 
-      - name: Scan fixed app (gate: must be clean)
+      - name: "Scan fixed app (gate: must be clean)"
         run: |
           semgrep scan --config p/owasp-top-ten --config p/python \
             --config p/flask --config p/secrets \
