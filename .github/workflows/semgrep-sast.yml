@@ -29,7 +29,7 @@ jobs:
         run: |
           semgrep scan --config p/owasp-top-ten --config p/python \
             --config p/flask --config p/secrets \
-            --config task-c-/custom-rules.yaml \
+            --config task-c/custom-rules.yaml \
             --json-output=semgrep-fixed.json --error \
             task-c/app/app_fixed.py
 
