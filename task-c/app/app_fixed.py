@@ -1,6 +1,7 @@
 
 import os
 import sqlite3
+import math
 from markupsafe import Markup
 from flask import (Flask, request, redirect, url_for, flash, session,
                    render_template_string, get_flashed_messages)
@@ -33,6 +34,17 @@ def get_current_user(conn):
         "SELECT * FROM users WHERE username = ?", (username,)
     ).fetchone()
 
+
+
+def parse_price(raw):
+    """Return a finite, non-negative float, or None if invalid."""
+    try:
+        price = float(raw)
+    except ValueError:
+        return None
+    if not math.isfinite(price) or price < 0:
+        return None
+    return price
 
 def can_manage(user, product):
     return bool(user) and (user['is_admin'] or user['username'] == product['seller_name'])
@@ -230,24 +242,23 @@ def add_product():
         return redirect(url_for('home'))
 
     if request.method == 'POST':
-        name = request.form['name']
-        description = request.form['description']
-        try:
-            price = float(request.form['price'])
-        except ValueError:
-            conn.close()
-            flash("Price must be a number.")
-            return redirect(url_for('add_product'))
-
-        conn.execute(
-            "INSERT INTO products (name, price, description, seller_name) "
-            "VALUES (?, ?, ?, ?)",
-            (name, price, description, user['username']))
-        conn.commit()
-        conn.close()
-        flash("Product listed successfully!")
-        return redirect(url_for('home'))
-
+           name = request.form['name']
+           description = request.form['description']
+           price = parse_price(request.form['price'])
+           if price is None:
+               conn.close()
+               flash("Price must be a valid non-negative number.")
+               return redirect(url_for('add_product'))
+   
+           conn.execute(
+               "INSERT INTO products (name, price, description, seller_name) "
+               "VALUES (?, ?, ?, ?)",
+               (name, price, description, user['username']))
+           conn.commit()
+           conn.close()
+           flash("Product listed successfully!")
+           return redirect(url_for('home'))
+    
     conn.close()
     return page("List a Product", """
         <h1>List a New Product</h1>
@@ -288,11 +299,10 @@ def edit_product(product_id):
     if request.method == 'POST':
         name = request.form['name']
         description = request.form['description']
-        try:
-            price = float(request.form['price'])
-        except ValueError:
+        price = parse_price(request.form['price'])
+        if price is None:
             conn.close()
-            flash("Price must be a number.")
+            flash("Price must be a valid non-negative number.")
             return redirect(url_for('edit_product', product_id=product_id))
 
         conn.execute(
