@@ -8,6 +8,7 @@ on:
 
 jobs:
   sast:
+    name: Semgrep Scan
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep
