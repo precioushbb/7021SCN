@@ -2,9 +2,9 @@ name: Automated SAST (Semgrep)
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: ["main", "testing"]
   pull_request:
-    branches: ["main", "master"]
+    branches: ["main", "testing"]
 
 jobs:
   security-scan:
