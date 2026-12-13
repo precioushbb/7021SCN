@@ -2,45 +2,42 @@ name: Automated SAST (Semgrep)
 
 on:
   push:
-    branches: ["main", "testing"]
+    branches: ["main"]
   pull_request:
-    branches: ["main", "testing"]
+    branches: ["main"]
 
 jobs:
-  security-scan:
-    name: Semgrep Scan
+  sast:
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Run Semgrep
+      - name: Scan vulnerable app (informational)
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          semgrep scan \
-          --config p/owasp-top-ten \
-          --config p/python \
-           --config task-c/app/custom-rules.yaml \
-          --json-output=semgrep-report.json \
-          --error \
-          task-c/app/app.py
+          semgrep scan --config p/owasp-top-ten --config p/python \
+            --config p/flask --config p/secrets \
+            --config task-c-testing/custom-rules.yaml \
+            --json-output=semgrep-vulnerable.json \
+            task-c-testing/webapp/app.py || true
 
-      - name: Run Semgrep Fixed
+      - name: Scan fixed app (gate: must be clean)
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          semgrep scan \
-          --config p/owasp-top-ten \
-          --config p/python \
-           --config task-c/app/custom-rules.yaml \
-          --json-output=semgrep-report.json \
-          --error \
-          task-c/app/app_fixed.py
+          semgrep scan --config p/owasp-top-ten --config p/python \
+            --config p/flask --config p/secrets \
+            --config task-c-testing/custom-rules.yaml \
+            --json-output=semgrep-fixed.json --error \
+            task-c-testing/webapp/app_fixed.py
 
-      - name: Upload Semgrep JSON report
+      - name: Upload Semgrep reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: semgrep-report
-          path: semgrep-report.json
+          name: semgrep-reports
+          path: |
+            semgrep-vulnerable.json
+            semgrep-fixed.json

@@ -1,6 +1,17 @@
- rules:
+rules:
   - id: banned-hashlib-md5
     languages: [python]
     severity: ERROR
-    message: "hashlib.md5() is banned by company policy (weak hash). Use hashlib.sha256 or bcrypt/argon2 for passwords."
-    pattern: hashlib.md5(...)
+    message: >-
+      MD5 is banned by company policy (weak, collision-prone hash).
+      For passwords use bcrypt, argon2 or scrypt (not a fast hash like SHA-256).
+      For general integrity checks use hashlib.sha256.
+    metadata:
+      category: security
+      cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp: "A02:2021 - Cryptographic Failures"
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.new("md5", ...)
+          - pattern: hashlib.new("MD5", ...)
