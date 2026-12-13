@@ -21,17 +21,17 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           semgrep scan --config p/owasp-top-ten --config p/python \
             --config p/flask --config p/secrets \
-            --config task-c-testing/custom-rules.yaml \
+            --config task-c/custom-rules.yaml \
             --json-output=semgrep-vulnerable.json \
-            task-c-testing/webapp/app.py || true
+            task-c/app/app.py || true
 
       - name: Scan fixed app (gate: must be clean)
         run: |
           semgrep scan --config p/owasp-top-ten --config p/python \
             --config p/flask --config p/secrets \
-            --config task-c-testing/custom-rules.yaml \
+            --config task-c-/custom-rules.yaml \
             --json-output=semgrep-fixed.json --error \
-            task-c-testing/webapp/app_fixed.py
+            task-c/app/app_fixed.py
 
       - name: Upload Semgrep reports
         if: always()
