@@ -1,0 +1,6 @@
+ rules:
+  - id: banned-hashlib-md5
+    languages: [python]
+    severity: ERROR
+    message: "hashlib.md5() is banned by company policy (weak hash). Use hashlib.sha256 or bcrypt/argon2 for passwords."
+    pattern: hashlib.md5(...)

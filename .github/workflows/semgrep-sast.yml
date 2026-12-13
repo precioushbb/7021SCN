@@ -22,5 +22,25 @@ jobs:
           semgrep scan \
           --config p/owasp-top-ten \
           --config p/python \
+           --config task-c/app/custom-rules.yaml \
+          --json-output=semgrep-report.json \
           --error \
-          task-c/app
+          task-c/app/app.py
+
+      - name: Run Semgrep Fixed
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          semgrep scan \
+          --config p/owasp-top-ten \
+          --config p/python \
+           --config task-c/app/custom-rules.yaml \
+          --json-output=semgrep-report.json \
+          --error \
+          task-c/app/app_fixed.py
+
+      - name: Upload Semgrep JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-report
+          path: semgrep-report.json
