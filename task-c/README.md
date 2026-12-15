@@ -1,6 +1,5 @@
 # Task C: Automated Security Testing
 
-**Module:** 7021SCN Software Security — Coursework
 **Tool:** Semgrep (static application security testing, SAST) run in GitHub Actions
 **Vulnerability classes found:** CWE-89 (SQL Injection), CWE-79 (Cross-site Scripting), CWE-489 (Active Debug Code), CWE-20 / NaN injection (unvalidated numeric input)
 
@@ -227,3 +226,10 @@ tokens on POST forms (`SameSite=Lax` reduces but does not remove the risk), no l
 migration path for any plaintext passwords already stored in an existing `database.db`. In a real project,
 this pipeline would need to sit alongside dynamic testing (see Task D) and periodic manual review, not
 replace them — a clean SAST gate is a necessary control, not a sufficient one.
+
+## References
+
+- [CWE-89: SQL Injection](https://cwe.mitre.org/data/definitions/89.html)
+- [OWASP Top 10: 2021](https://owasp.org/Top10/)
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [Semgrep Documentation](https://semgrep.dev/docs/)
