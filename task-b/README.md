@@ -5,9 +5,9 @@
 
 ## 1. Files
 
-| File                                | Purpose                                                                                                                                                            |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `OWASP Threat Dragon.pdf`             | Report exported from OWASP Threat Dragon: the diagrams, every threat with its STRIDE category, severity, description and mitigation, generated from the JSON model |
+| File                                         | Purpose                                                                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `OWASP Threat Dragon.pdf`                  | Report exported from OWASP Threat Dragon: the diagrams, every threat with its STRIDE category, severity, description and mitigation, generated from the JSON model |
 | `evidence/Mental_Health_Threat_Model.json` | STRIDE threat model (OWASP Threat Dragon), one file covering all three diagram levels                                                                              |
 
 ## 2. Method: Three-Level Decomposition, Threats Attached Where They Can Be Fixed
@@ -166,16 +166,12 @@ Two points follow from this grouping. First, the threats in a single row share t
 | 3    | `evidence/DFD-LEVEL-2.png`                 | Decomposition of 2.0 into 5 sub-processes, with the moderation hand-off shown as a reference back to 6.0: 7 threats |
 | –   | `evidence/Mental_Health_Threat_Model.json` | 27 STRIDE threats across Level 1 and Level 2, schema-validated for OWASP Threat Dragon 2.6.2                        |
 
-## 8. How to Reproduce
+## References
 
-```bash
-# Open the threat model in OWASP Threat Dragon (web or desktop)
-# https://github.com/OWASP/threat-dragon
 
-# Via the hosted app:
-# 1. Open https://www.threatdragon.com (or a local/desktop instance)
-# 2. File > Open Existing Model > select Mental_Health_Threat_Model.json
-# 3. The three diagrams (Level 0, Level 1, Level 2) load as separate tabs.
-#    Level 0 shows no threats on any cell by design; Level 1 and Level 2
-#    cells show their attached threats on selection.
-```
+## References
+
+- [Threats – Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
+- [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [Threat Modeling: Designing for Security (Shostack)](https://www.wiley.com/en-us/Threat+Modeling%3A+Designing+for+Security-p-9781118809990)

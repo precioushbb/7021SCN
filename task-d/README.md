@@ -1,7 +1,6 @@
 
 # Task D: Dynamic Analysis and Exploit Development
 
-**Module:** 7021SCN Software Security — Coursework
 **Target:** `app.py` (the Task C "My Shop" Flask application), run locally at `http://127.0.0.1:5000`
 **Vulnerability classes exploited:** CWE-89 (SQL Injection — authentication bypass), CWE-863 (Broken
 Access Control / forced browsing), CWE-79 (Stored Cross-Site Scripting)
@@ -14,7 +13,7 @@ Access Control / forced browsing), CWE-79 (Stored Cross-Site Scripting)
 | `app/app.py`      | The dynamic analysis target (the pre-fix Task C application) |
 | `Dockerfile`      | Container used to run the target consistently for testing    |
 | `ZAP-Report.html` | Full OWASP ZAP scan report                                   |
-| `screenshots/`    | Evidence from the browser, Burp Suite and ZAP (see section 6)      |
+| `evidence/`    | Evidence from the browser, Burp Suite and ZAP (see section 6)      |
 
 ## 2. Method: Dynamic Analysis vs. Static Analysis
 
@@ -171,18 +170,25 @@ victim who views the page.
 
 | Figure | File                                                 | What it shows                                                                                                                         |
 | ------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 1      | `screenshots/01-sqli-login-success.png`            | Logged in as `admin` after submitting `admin' --` as the username                                                                 |
-| 2      | `screenshots/02-sqli-login-form.png`               | The SQL injection payload entered into the login form                                                                                 |
-| 3      | `screenshots/03-burp-admin-intercept.png`          | Burp Proxy intercepting a direct `GET /admin` request                                                                               |
-| 4      | `screenshots/04-burp-admin-cookie-sitemap.png`     | Burp site map confirming `/admin` exists and the request's cookies                                                                  |
-| 5      | `screenshots/05-burp-admin-cookie-before-edit.png` | Repeater request to `/admin` before swapping in the low-privilege cookie                                                            |
-| 6      | `screenshots/06-burp-admin-access-granted.png`     | Full Admin Panel rendered for a non-admin session — broken access control confirmed                                                  |
-| 7      | `screenshots/07-zap-alerts.png`                    | ZAP Alerts panel: 9 findings including High-risk SQL Injection on `/login`                                                          |
-| 8      | `screenshots/08-xss-payload-entry.png`             | Stored XSS payload entered into the product description field                                                                         |
-| 9      | `screenshots/09-xss-cookie-disclosure.png`         | Payload executing and disclosing `document.cookie` via `alert()`                                                                  |
-| 10     | `screenshots/10-xss-payload-stored-product.png`    | The payload persisted and listed publicly as a product                                                                                |
-| 11     | `screenshots/11-burp-xss-request-response.png`     | Burp Repeater: raw `POST /add` request carrying the URL-encoded XSS payload                                                         |
-| 12– | `screenshots/12-14-burp-privesc-*.png`             | Baseline, negative control (`ghostuser123`, a non-existent user) and confirmed privilege escalation using Repeater's cookie editing |
-| –     | `ZAP-Report.html`                                  | Full automated scan report (9 alerts, 1 High)                                                                                         |
+| 1      | `evidence/01-sqli-login-success.png`            | Logged in as `admin` after submitting `admin' --` as the username                                                                 |
+| 2      | `evidence/02-sqli-login-form.png`               | The SQL injection payload entered into the login form                                                                                 |
+| 3      | `evidence/03-burp-admin-intercept.png`          | Burp Proxy intercepting a direct `GET /admin` request                                                                               |
+| 4      | `evidence/04-burp-admin-cookie-sitemap.png`     | Burp site map confirming `/admin` exists and the request's cookies                                                                  |
+| 5      | `evidence/05-burp-admin-cookie-before-edit.png` | Repeater request to `/admin` before swapping in the low-privilege cookie                                                            |
+| 6      | `evidence/06-burp-admin-access-granted.png`     | Full Admin Panel rendered for a non-admin session — broken access control confirmed                                                  |
+| 7      | `evidence/07-zap-alerts.png`                    | ZAP Alerts panel: 9 findings including High-risk SQL Injection on `/login`                                                          |
+| 8      | `evidence/08-xss-payload-entry.png`             | Stored XSS payload entered into the product description field                                                                         |
+| 9      | `evidence/09-xss-cookie-disclosure.png`         | Payload executing and disclosing `document.cookie` via `alert()`                                                                  |
+| 10     | `evidence/10-xss-payload-stored-product.png`    | The payload persisted and listed publicly as a product                                                                                |
+| 11     | `evidence/11-burp-xss-request-response.png`     | Burp Repeater: raw `POST /add` request carrying the URL-encoded XSS payload |
+| 12     | `evidence/12-burp-privesc-baseline.png`         | Baseline: `POST /become_seller` sent with the plain, unsigned cookie `username=testuser` (decoded in Inspector) returns `302` to `/` |
+| 13     | `evidence/13-burp-privesc-negative-ghostuser.png` | Negative control: cookie edited to `username=ghostuser123` (a non-existent user), so the page shows only Login/Register and the app grants no identity |
+| 14     | `evidence/14-burp-privesc-confirmed.png`        | Confirmed: with `username=testuser` the app greets "Welcome to My Shop, testuser!" and shows the seller-only "Add a Product" link. Identity and role come from an editable cookie |
 
 
+## References
+
+- [OWASP ZAP Documentation](https://www.zaproxy.org/docs/)
+- [Burp Suite Documentation](https://portswigger.net/burp/documentation)
+- [OWASP WSTG: Testing for SQL Injection](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection/)
+- [CWE-79: Cross-site Scripting](https://cwe.mitre.org/data/definitions/79.html)
