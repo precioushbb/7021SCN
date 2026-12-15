@@ -286,3 +286,10 @@ bad input, whereas both a normal run and the original exploit returned `0`.)
 | 6      | `06-fixed-build.png`         | Fixed build command with hardening flags (`-fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wall -Wextra -Werror`)                                         |
 | 7      | `07-fix-blocks-exploit.png`  | Fixed binary given the exact 65-byte payload that previously forged access — rejected, `echo $?` → `1`                                              |
 | 8      | `08-fix-oversized-input.png` | Fixed binary given a 1000-byte payload (15× larger) — rejected the same way, confirming the class is removed, not one input length patched              |
+
+## References
+
+- [CWE-121: Stack-based Buffer Overflow](https://cwe.mitre.org/data/definitions/121.html)
+- [CWE-787: Out-of-bounds Write](https://cwe.mitre.org/data/definitions/787.html)
+- [SEI CERT STR31-C: Guarantee that storage for strings has sufficient space for character data and the null terminator](https://wiki.sei.cmu.edu/confluence/display/c/STR31-C.+Guarantee+that+storage+for+strings+has+sufficient+space+for+character+data+and+the+null+terminator)
+- [GCC Instrumentation Options (stack protector)](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
